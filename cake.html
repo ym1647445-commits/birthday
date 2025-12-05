@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cake – YASO</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Tajawal',sans-serif;
+    background:#ffd9ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.wrapper{text-align:center;}
+
+/* الموسيقى */
+.music-bar{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:8px 18px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.25);
+    z-index:999;
+}
+.music-btn{
+    background:#ff4fa6;
+    color:white;
+    border:0;
+    padding:6px 12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+.music-text{
+    font-size:14px;
+    color:#8b005d;
+    font-weight:600;
+}
+
+/* الكيكة */
+.cake-area{
+    position:relative;
+    width:260px;
+    height:220px;
+    margin:0 auto;
+}
+
+.cake-layer{
+    position:absolute;
+    opacity:0;
+    left:50%;
+    transform:translateX(-50%) translateY(40px);
+    transition:.6s;
+}
+.cake-layer.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.plate{
+    bottom:5px;
+    width:230px;height:26px;
+    background:white;
+    border-radius:40px;
+}
+
+.base{
+    bottom:25px;
+    width:210px;height:60px;
+    background:#ff8aba;
+    border-radius:35px;
+}
+
+.mid{
+    bottom:70px;
+    width:190px;height:55px;
+    background:#ffb3d9;
+    border-radius:30px;
+}
+
+.top{
+    bottom:110px;
+    width:160px;height:45px;
+    background:#ff8aba;
+    border-radius:26px;
+}
+
+.icing{
+    bottom:135px;
+    width:170px;height:40px;
+    background:white;
+    border-radius:26px;
+}
+
+.candles{
+    position:absolute;
+    bottom:145px;
+    left:50%;
+    transform:translateX(-50%) translateY(10px);
+    display:flex;
+    gap:16px;
+    opacity:0;
+    transition:.5s;
+}
+.candles.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.candle{width:10px;height:32px;background:#ffe7c2;border-radius:5px;position:relative;}
+.flame{
+    width:10px;height:16px;
+    background:orange;border-radius:50%;
+    position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+    opacity:0;
+}
+.candles.lit .flame{
+    opacity:1;
+    animation:flicker .3s infinite alternate;
+}
+@keyframes flicker{
+    0%{transform:translateX(-50%) rotate(-4deg);}
+    100%{transform:translateX(-50%) rotate(4deg);}
+}
+
+.hint{margin-top:10px;color:#8b005d;font-weight:600;}
+
+.btn{
+    margin-top:20px;padding:10px 20px;
+    background:#ff4fa6;color:white;border:0;
+    border-radius:10px;font-size:17px;cursor:pointer;
+}
+
+/* HAPPY BIRTHDAY */
+.hb-area{
+    margin-top:15px;
+    min-height:40px;
+    display:flex;
+    justify-content:center;
+    gap:6px;
+}
+.hb-letter{
+    width:30px;height:30px;background:white;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#ff4fa6;font-weight:700;
+    opacity:0;
+    animation:hbFly 4s ease-in-out forwards;
+}
+@keyframes hbFly{
+    0%{transform:translateY(25px);opacity:0;}
+    25%{opacity:1;}
+    80%{transform:translateY(-15px);}
+    100%{transform:translateY(-45px);opacity:0;}
+}
+
+/* ألعاب نارية */
+.firework{
+    position:absolute;
+    width:6px;height:6px;border-radius:50%;
+    animation:boom .9s ease-out forwards;
+}
+@keyframes boom{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:scale(10);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- موسيقى -->
+<div class="music-bar">
+  <button class="music-btn" id="musicToggle">⏸</button>
+  <span class="music-text">Music</span>
+</div>
+<audio id="bgMusic" src="song1.mp3" loop></audio>
+
+<div class="wrapper">
+
+    <div class="cake-area" id="cakeArea">
+        <div class="cake-layer plate"></div>
+        <div class="cake-layer base"></div>
+        <div class="cake-layer mid"></div>
+        <div class="cake-layer top"></div>
+        <div class="cake-layer icing"></div>
+
+        <div class="candles" id="candles">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+        </div>
+    </div>
+
+    <p id="hint" class="hint">جاري بناء الكيكة… ✨</p>
+
+    <div id="hbArea" class="hb-area"></div>
+
+    <button class="btn" onclick="goMessage()">الرسالة 💌</button>
+
+</div>
+
+<script>
+/* موسيقى */
+const music = document.getElementById("bgMusic");
+document.addEventListener("click", ()=> music.play().catch(()=>{}), {once:true});
+document.getElementById("musicToggle").onclick = ()=>{
+    if(music.paused){ music.play(); musicToggle.textContent="⏸"; }
+    else{ music.pause(); musicToggle.textContent="▶️"; }
+};
+setTimeout(()=> music.play().catch(()=>{}), 300);
+
+/* بناء الكيكة */
+const layers = document.querySelectorAll(".cake-layer");
+let i = 0;
+function build(){
+    if(i >= layers.length){ hint.textContent="اضغطي على الكيكة لإضافة الشموع 🎂"; return; }
+    layers[i].classList.add("show");
+    i++;
+    setTimeout(build, 500);
+}
+build();
+
+/* الشموع */
+const candles = document.getElementById("candles");
+const cakeArea = document.getElementById("cakeArea");
+let candlesShown = false;
+
+cakeArea.onclick = ()=>{
+    if(candlesShown) return;
+    candlesShown = true;
+
+    candles.classList.add("show");
+    hint.textContent="تشغيل الشموع…";
+
+    setTimeout(()=>{
+        candles.classList.add("lit");
+        hint.textContent="عيد ميلاد سعيد يا ياسو 🎉";
+        boomFire();
+        showHB();
+    }, 1200);
+};
+
+/* ألعاب نارية */
+function makeFirework(){
+    let fw = document.createElement("div");
+    fw.className="firework";
+    fw.style.left = Math.random()*100 + "vw";
+    fw.style.top  = (20 + Math.random()*20) + "vh";
+    fw.style.background = ["#ff4fa6","#ff8ac9","#ffd1f0"][Math.floor(Math.random()*3)];
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),900);
+}
+
+function boomFire(){
+    for(let t=0;t<12;t++){
+        setTimeout(makeFirework, t*120);
+    }
+}
+
+/* HAPPY BIRTHDAY */
+function showHB(){
+    hbArea.innerHTML="";
+    const txt="HAPPY BIRTHDAY";
+    txt.split("").forEach((ch,i)=>{
+        if(ch===" "){
+            let s=document.createElement("div");
+            s.style.width="10px";
+            hbArea.appendChild(s);
+        }else{
+            let span=document.createElement("div");
+            span.className="hb-letter";
+            span.textContent=ch;
+            span.style.animationDelay=(i*0.15)+"s";
+            hbArea.appendChild(span);
+        }
+    });
+}
+
+function goMessage(){
+    window.location.href="message.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Message – YASO</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Tajawal',sans-serif;
+    background:#ffd9ec;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* رسالة */
+.msg-box{
+    background:white;
+    padding:25px 30px;
+    border-radius:18px;
+    max-width:600px;
+    width:90%;
+    line-height:1.9;
+    font-size:18px;
+    color:#5f0050;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* فورم */
+.friend-box{
+    background:white;
+    padding:25px 30px;
+    border-radius:18px;
+    max-width:600px;
+    width:90%;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.friend-box h2{
+    margin:0;
+    text-align:center;
+    color:#a00075;
+}
+
+label{display:block;margin-top:12px;color:#83005d;}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ffb3da;
+}
+
+.btn{
+    margin-top:18px;width:100%;
+    padding:12px;
+    background:#ff4fa6;color:white;
+    border:0;border-radius:12px;
+    font-size:17px;cursor:pointer;
+}
+
+.back-btn{
+    background:white;color:#ff4fa6;
+    border:1px solid #ff4fa6;
+}
+
+/* موسيقى */
+.music-bar{
+    position:fixed;
+    bottom:10px;left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:8px 18px;
+    border-radius:20px;
+    display:flex;gap:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+.music-btn{background:#ff4fa6;color:white;border:0;padding:6px 12px;border-radius:10px;}
+</style>
+</head>
+
+<body>
+
+<!-- موسيقى -->
+<div class="music-bar">
+  <button class="music-btn" id="musicToggle">⏸</button>
+  <span>Music</span>
+</div>
+<audio id="bgMusic" src="song1.mp3" loop></audio>
+
+<div class="msg-box">
+    يا ياسو…  
+    كل سنة وانتي أقرب لنفسك، ولطفك، وضحكتك…  
+    اليوم ده مش يوم عادي… ده اليوم اللي اتولد فيه كل شيء جميل ليكي.  
+    وعد بسيط:  
+    • أحب نفسي  
+    • وأحافظ على قلبي  
+    • وماسيبش حاجة توقف ضحكتي  
+    كل سنة وانتي أجمل وألطف ❤️
+</div>
+
+<div class="friend-box">
+    <h2>اكتب رسالة لياسو 🎀</h2>
+
+    <form id="wishForm">
+        <label>اسمك (اختياري)</label>
+        <input type="text" id="friendName">
+
+        <label>رسالتك</label>
+        <textarea id="friendMessage" rows="4"></textarea>
+
+        <button class="btn">إرسال على واتساب</button>
+    </form>
+
+    <button class="btn back-btn" onclick="goBack()">رجوع 🎂</button>
+</div>
+
+<script>
+/* الموسيقى */
+const music=document.getElementById("bgMusic");
+document.addEventListener("click",()=>music.play().catch(()=>{}),{once:true});
+document.getElementById("musicToggle").onclick=()=>{
+    if(music.paused){ music.play(); musicToggle.textContent="⏸"; }
+    else{ music.pause(); musicToggle.textContent="▶️"; }
+};
+setTimeout(()=>music.play().catch(()=>{}),300);
+
+/* واتساب */
+document.getElementById("wishForm").onsubmit=(e)=>{
+    e.preventDefault();
+
+    let name = document.getElementById("friendName").value.trim() || "صديق مجهول";
+    let msg  = document.getElementById("friendMessage").value.trim();
+
+    if(!msg){ alert("اكتب رسالة 🥺"); return; }
+
+    let text = encodeURIComponent(`💌 رسالة لياسو\nمن: ${name}\n\n${msg}`);
+
+    window.location.href = "https://wa.me/201205812284?text=" + text;
+};
+
+function goBack(){ window.location.href="cake.html"; }
+</script>
+
+</body>
+</html>

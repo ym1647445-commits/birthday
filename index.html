@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASO – Birthday</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Tajawal',sans-serif;
+    background:#ffd9ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* صندوق التحميل */
+.loader{
+    background:white;
+    padding:25px 35px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.progress-bar{
+    width:230px;
+    height:10px;
+    background:#ffe1ef;
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px auto;
+}
+#fill{
+    width:0%;
+    height:100%;
+    background:#ff4fa6;
+}
+
+.btn{
+    margin-top:18px;
+    padding:10px 20px;
+    border:0;
+    background:#ff4fa6;
+    color:white;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.countdown{
+    margin-top:15px;
+    font-size:18px;
+    color:#8b005d;
+    font-weight:600;
+}
+
+/* الموسيقى */
+.music-bar{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:8px 18px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+.music-btn{
+    background:#ff4fa6;
+    color:white;
+    border:0;
+    padding:6px 12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+.music-text{
+    font-size:14px;
+    color:#8b005d;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شريط الموسيقى -->
+<div class="music-bar">
+  <button class="music-btn" id="musicToggle">⏸</button>
+  <span class="music-text">Music</span>
+</div>
+
+<audio id="bgMusic" src="song1.mp3" loop></audio>
+
+<div class="loader">
+    <h2>جارِ التحميل…</h2>
+
+    <div class="progress-bar"><div id="fill"></div></div>
+    <div id="percent">0%</div>
+
+    <div class="countdown">
+        يبدأ عيد ميلاد ياسو بعد:<br>
+        <span id="time"></span>
+    </div>
+
+    <button class="btn" onclick="goCake()">ادخلي للكيكة 🎂</button>
+</div>
+
+<script>
+/* موسيقى */
+const music = document.getElementById("bgMusic");
+document.addEventListener("click", ()=> music.play().catch(()=>{}), {once:true});
+
+const toggleBtn = document.getElementById("musicToggle");
+toggleBtn.onclick = ()=>{
+    if(music.paused){ music.play(); toggleBtn.textContent="⏸"; }
+    else{ music.pause(); toggleBtn.textContent="▶️"; }
+};
+
+setTimeout(()=> music.play().catch(()=>{}), 300);
+
+/* تحميل وهمي */
+let p = 0;
+let int = setInterval(()=>{
+    p += 3;
+    if(p >= 100){ p = 100; clearInterval(int); }
+    fill.style.width = p + "%";
+    percent.innerText = p + "%";
+}, 80);
+
+/* العد التنازلي */
+function updateTimer(){
+    let now = Date.now();
+    let b = new Date();
+    b.setDate(b.getDate()+1);
+    b.setHours(0,0,0,0);
+
+    let diff = b - now;
+    if(diff < 0) diff = 0;
+
+    let h = Math.floor(diff/1000/60/60);
+    let m = Math.floor((diff/1000/60)%60);
+    let s = Math.floor((diff/1000)%60);
+
+    time.innerText = `${h}h : ${m}m : ${s}s`;
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+function goCake(){
+    window.location.href = "cake.html";
+}
+</script>
+
+</body>
+</html>
